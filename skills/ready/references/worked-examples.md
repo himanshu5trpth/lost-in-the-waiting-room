@@ -17,3 +17,12 @@ python skills/ready/scripts/ready.py export --fixture fixtures/unknown_need.json
 ```
 
 - Emits local-context JSON-LD 1.1 (`@context` + `@graph`) validated against `ontology/shapes.ttl`.
+
+## Example 3: FHIR-shaped appointment + patient preferred language
+
+```bash
+python skills/ready/scripts/ready.py scan --fixture fixtures/fhir_supporting_information.json --format json --dry-run
+```
+
+- Ingests `Patient.communication.preferred` language and explicit `Appointment.supportingInformation` needs.
+- Keeps ops-board findings/graph free of patient name labels.

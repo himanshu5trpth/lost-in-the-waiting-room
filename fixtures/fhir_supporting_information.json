@@ -1,0 +1,60 @@
+{
+  "tenant_id": "clinic-access-01",
+  "subject_id": "schedule-2026-12-14",
+  "policy_version": "readiness-v1",
+  "feed_current": true,
+  "scope_complete": true,
+  "patients": [
+    {
+      "resourceType": "Patient",
+      "id": "pat-100",
+      "name": [{"text": "Jane Doe"}],
+      "communication": [
+        {
+          "language": {
+            "text": "Spanish",
+            "coding": [{"system": "urn:ietf:bcp:47", "code": "es", "display": "Spanish"}]
+          },
+          "preferred": true
+        },
+        {
+          "language": {
+            "text": "English",
+            "coding": [{"system": "urn:ietf:bcp:47", "code": "en", "display": "English"}]
+          },
+          "preferred": false
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "resourceType": "Appointment",
+      "id": "APT-FHIR-1",
+      "status": "booked",
+      "start": "2026-12-14T09:00:00Z",
+      "end": "2026-12-14T09:30:00Z",
+      "subject": {"reference": "Patient/pat-100"},
+      "supportingInformation": [
+        {"reference": "DocumentReference/interp-req-1", "display": "ASL interpreter"}
+      ],
+      "participant": [
+        {"actor": {"reference": "Patient/pat-100"}, "status": "accepted"},
+        {"actor": {"reference": "Practitioner/prov-1"}, "status": "accepted"},
+        {"actor": {"reference": "RelatedPerson/int-asl-2"}, "status": "accepted", "type": [{"text": "interpreter"}]}
+      ]
+    },
+    {
+      "resourceType": "Appointment",
+      "id": "APT-FHIR-2",
+      "status": "proposed",
+      "start": "2026-12-14T10:00:00Z",
+      "end": "2026-12-14T10:30:00Z",
+      "subject": {"reference": "Patient/pat-100"},
+      "supportingInformation": [],
+      "participant": [
+        {"actor": {"reference": "Patient/pat-100"}, "status": "accepted"}
+      ]
+    }
+  ]
+}
